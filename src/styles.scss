@@ -1,0 +1,22 @@
+:root {
+  --paper: #eef1e8;
+  --ink: #16241d;
+  --muted: #5b6b60;
+  --green: #1e4a38;
+  --green-deep: #143528;
+  --brass: #b8903a;
+  --line: #c9d1c3;
+  --error: #a63a2b;
+  --font-ui: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-display: 'Spectral', Georgia, serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  line-height: 1.5;
+}

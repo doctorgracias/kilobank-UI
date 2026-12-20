@@ -1,0 +1,52 @@
+<main class="screen">
+  <section class="plate">
+    <svg class="rosette" viewBox="-200 -200 400 400" aria-hidden="true">
+      @for (a of angles; track a) {
+        <ellipse rx="150" ry="52" [attr.transform]="'rotate(' + a + ')'" />
+      }
+      <circle r="18" />
+    </svg>
+    <p class="wordmark">Kilobank</p>
+    <p class="tagline">Every cent accounted for.</p>
+  </section>
+
+  <section class="panel">
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <h1>Sign in</h1>
+      <p class="lede">See your accounts and cards.</p>
+
+      @if (error()) {
+        <p class="alert" role="alert">{{ error() }}</p>
+      }
+
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" type="email" formControlName="email" autocomplete="username"
+               [attr.aria-invalid]="email.touched && email.invalid">
+        @if (email.touched && email.invalid) {
+          <p class="hint">Enter your email address, like name&#64;example.com.</p>
+        }
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <div class="password">
+          <input id="password" [type]="showPassword() ? 'text' : 'password'"
+                 formControlName="password" autocomplete="current-password"
+                 [attr.aria-invalid]="password.touched && password.invalid">
+          <button type="button" class="toggle" (click)="showPassword.set(!showPassword())"
+                  [attr.aria-pressed]="showPassword()">
+            {{ showPassword() ? 'Hide' : 'Show' }}
+          </button>
+        </div>
+        @if (password.touched && password.invalid) {
+          <p class="hint">Enter your password.</p>
+        }
+      </div>
+
+      <button type="submit" class="submit" [disabled]="loading()">
+        {{ loading() ? 'Signing in…' : 'Sign in' }}
+      </button>
+    </form>
+  </section>
+</main>
